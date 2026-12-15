@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { contactSubjects, site, whatsappLink } from '../data/site';
+
+/**
+ * Opcional: defina PUBLIC_FORM_ENDPOINT (ex.: Formspree, Getform, Web3Forms ou API própria)
+ * para que o formulário envie os dados por POST. Sem endpoint, a mensagem é aberta
+ * no WhatsApp já preenchida.
+ */
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+
+<BaseLayout
+  title="Contato"
+  description="Fale com a Strategic Manager Consulting pelo WhatsApp (41) 99528-3725, por e-mail ou pelo formulário. Auditoria, assessoria, consultoria e treinamento sob medida."
+>
+  <PageHero
+    eyebrow="Contato"
+    title="Fale com a Strategic Manager Consulting"
+    subtitle="Estamos prontos para apoiar a sua empresa com auditoria, assessoria, consultoria e treinamento sob medida."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contato' }]}
+  />
+
+  <section class="section">
+    <div class="container contact">
+      <aside class="channels">
+        <h2>Canais de atendimento</h2>
+        <ul>
+          <li class="card">
+            <span class="icon-badge icon-badge--gold"><Icon name="phone" /></span>
+            <div>
+              <small>WhatsApp / Telefone</small>
+              <a href={site.phoneHref}>{site.phoneDisplay}</a>
+            </div>
+          </li>
+          <li class="card">
+            <span class="icon-badge icon-badge--gold"><Icon name="mail" /></span>
+            <div>
+              <small>E-mail</small>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </div>
+          </li>
+        </ul>
+        <a href={whatsappLink()} class="btn btn--whatsapp wa" target="_blank" rel="noopener">
+          <Icon name="message-circle" size={20} /> Fale com a Gente no WhatsApp
+        </a>
+        <p class="signature">{site.signature}</p>
+      </aside>
+
+      <div class="card form-card">
+        <h2>Envie a sua mensagem</h2>
+        <p class="form-intro">Preencha os campos abaixo e retornaremos o mais breve possível.</p>
+
+        <form id="contact-form" data-endpoint={formEndpoint} novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="empresa">Empresa <span aria-hidden="true">*</span></label>
+              <input id="empresa" name="empresa" type="text" autocomplete="organization" required />
+            </div>
+            <div class="field">
+              <label for="cargo">Cargo / Área</label>
+              <input id="cargo" name="cargo" type="text" autocomplete="organization-title" />
+            </div>
+            <div class="field">
+              <label for="telefone">Telefone / WhatsApp <span aria-hidden="true">*</span></label>
+              <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required />
+            </div>
+            <div class="field">
+              <label for="email">E-mail <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="assunto">Assunto / Serviço de interesse <span aria-hidden="true">*</span></label>
+              <select id="assunto" name="assunto" required>
+                <option value="" disabled selected>Selecione uma opção</option>
+                {contactSubjects.map((s) => <option value={s}>{s}</option>)}
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="mensagem">Mensagem / Como podemos ajudar? <span aria-hidden="true">*</span></label>
+              <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+            </div>
+            <!-- Campo anti-spam (deve ficar vazio) -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+          </div>
+
+          <p class="required-note"><span aria-hidden="true">*</span> Campos obrigatórios</p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--navy">
+              <Icon name="send" size={18} /> Enviar Mensagem
+            </button>
+          </div>
+          <p class="status" role="status" aria-live="polite" data-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { site } from '../data/site';
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const status = document.querySelector<HTMLElement>('[data-status]');
+
+  const labels: Record<string, string> = {
+    nome: 'Nome',
+    empresa: 'Empresa',
+    cargo: 'Cargo / Área',
+    telefone: 'Telefone / WhatsApp',
+    email: 'E-mail',
+    assunto: 'Assunto',
+    mensagem: 'Mensagem',
+  };
+
+  const setStatus = (text: string, kind: 'ok' | 'error' | '' = '') => {
+    if (!status) return;
+    status.textContent = text;
+    status.dataset.kind = kind;
+  };
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form) return;
+
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    const invalid = Array.from(form.querySelectorAll<HTMLInputElement>('input, select, textarea')).filter(
+      (el) => !el.checkValidity(),
+    );
+    if (invalid.length) {
+      invalid.forEach((el) => el.setAttribute('aria-invalid', 'true'));
+      invalid[0].focus();
+      setStatus('Por favor, preencha corretamente os campos obrigatórios.', 'error');
+      return;
+    }
+
+    const data = new FormData(form);
+    if (String(data.get('website') ?? '').trim()) return; // bot
+    data.delete('website');
+
+    const endpoint = form.dataset.endpoint;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    if (endpoint) {
+      button?.setAttribute('disabled', '');
+      setStatus('Enviando…');
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        setStatus('Mensagem enviada com sucesso! Em breve entraremos em contato.', 'ok');
+      } catch {
+        setStatus(
+          `Não foi possível enviar agora. Fale conosco pelo WhatsApp ${site.phoneDisplay} ou pelo e-mail ${site.email}.`,
+          'error',
+        );
+      } finally {
+        button?.removeAttribute('disabled');
+      }
+      return;
+    }
+
+    // Sem endpoint configurado: abre o WhatsApp com a mensagem preenchida.
+    const lines = ['*Contato pelo site — Strategic Manager Consulting*', ''];
+    for (const [key, value] of data.entries()) {
+      const v = String(value).trim();
+      if (v) lines.push(`*${labels[key] ?? key}:* ${v}`);
+    }
+    const url = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
+    setStatus('Abrimos o WhatsApp com a sua mensagem pronta. É só tocar em enviar!', 'ok');
+  });
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: 0.85fr 1.4fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .channels h2,
+  .form-card h2 {
+    font-size: 1.5rem;
+  }
+  .channels ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .channels li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+  .channels small {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .channels li a {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--navy-900);
+    text-decoration: none;
+    word-break: break-word;
+  }
+  .channels li a:hover {
+    color: var(--gold-600);
+  }
+  .wa {
+    width: 100%;
+  }
+  .signature {
+    margin-top: 2rem;
+    font-family: var(--font-head);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--gold-600);
+  }
+
+  .form-card {
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border-top: 4px solid var(--gold-500);
+  }
+  .form-intro {
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field--full {
+    grid-column: 1 / -1;
+  }
+  label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--navy-900);
+  }
+  label span {
+    color: #c0392b;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.8rem 0.95rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--navy-700);
+    box-shadow: 0 0 0 4px rgb(29 68 119 / 0.12);
+  }
+  [aria-invalid='true'] {
+    border-color: #c0392b;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .required-note {
+    margin: 1rem 0 1.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .required-note span {
+    color: #c0392b;
+  }
+  .status {
+    margin: 1rem 0 0;
+    font-weight: 600;
+    min-height: 1.5em;
+  }
+  .status[data-kind='ok'] {
+    color: var(--success);
+  }
+  .status[data-kind='error'] {
+    color: #c0392b;
+  }
+  button[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  @media (max-width: 960px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .fields {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

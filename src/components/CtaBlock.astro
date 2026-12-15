@@ -1,0 +1,95 @@
+---
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '../data/site';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+}
+
+const {
+  eyebrow,
+  title = 'Vamos conversar sobre o próximo passo da sua empresa?',
+  text = 'Fale com a equipe da Strategic Manager Consulting e descubra como estruturar processos, cumprir requisitos legais e alcançar resultados sustentáveis.',
+} = Astro.props;
+---
+
+<section class="section cta-wrap">
+  <div class="container">
+    <div class="cta on-dark">
+      <div class="copy">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="actions">
+        <a href="/contato" class="btn">Fale com a Gente <Icon name="arrow-right" size={18} /></a>
+        <a href={whatsappLink()} class="contact-line" target="_blank" rel="noopener">
+          <Icon name="message-circle" size={20} />
+          {site.phoneDisplay}
+        </a>
+        <a href={`mailto:${site.email}`} class="contact-line">
+          <Icon name="mail" size={20} />
+          {site.email}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-wrap {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .cta {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at 100% 0%, rgb(224 165 38 / 0.25), transparent 45%),
+      linear-gradient(135deg, var(--navy-900), var(--navy-800));
+    color: #c9d5e5;
+  }
+  h2 {
+    color: var(--white);
+  }
+  .copy p:last-child {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .actions {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .actions .btn {
+    margin-bottom: 0.5rem;
+  }
+  .contact-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    word-break: break-word;
+  }
+  .contact-line :global(svg) {
+    color: var(--gold-500);
+    flex-shrink: 0;
+  }
+  .contact-line:hover {
+    color: var(--gold-500);
+  }
+  @media (max-width: 860px) {
+    .cta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

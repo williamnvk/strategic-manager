@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import CheckList from '../components/CheckList.astro';
+import Steps from '../components/Steps.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { trainingTopics } from '../data/site';
+
+const highlights: { icon: IconName; label: string }[] = [
+  { icon: 'users', label: 'Desenvolvimento de equipes' },
+  { icon: 'cog', label: 'Melhoria de processos' },
+  { icon: 'trending-up', label: 'Aumento da produtividade' },
+  { icon: 'badge-check', label: 'Cultura da qualidade' },
+  { icon: 'sprout', label: 'Soluções e resultados sustentáveis' },
+];
+
+const cycle = ['Planejar', 'Executar', 'Monitorar', 'Melhorar', 'Resultados'];
+
+const steps = [
+  'Diagnóstico da necessidade',
+  'Planejamento do treinamento',
+  'Execução (presencial ou online)',
+  'Avaliação de resultados',
+  'Acompanhamento e suporte contínuo',
+];
+---
+
+<BaseLayout
+  title="Treinamentos Corporativos em Gestão e Qualidade"
+  description="Treinamentos personalizados, presenciais ou online, em ferramentas de gestão de negócios e da qualidade: PDCA, 5S, FMEA, MASP, KPIs, gestão de riscos, liderança e mais."
+>
+  <PageHero
+    eyebrow="Conhecimento que transforma em resultados!"
+    title="Treinamento em Ferramentas de Gestão de Negócios e da Qualidade"
+    subtitle="Capacitando pessoas. Fortalecendo processos. Impulsionando resultados."
+    description="Nossos treinamentos são personalizados, práticos e focados na realidade da sua empresa, com o objetivo de desenvolver competências, melhorar a gestão, aumentar a produtividade e fortalecer a cultura da qualidade."
+    icon="graduation-cap"
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Treinamentos' }]}
+  >
+    <div class="btn-row">
+      <a href="/contato" class="btn">Solicitar proposta <Icon name="arrow-right" size={18} /></a>
+      <a href="#temas" class="btn btn--ghost">Ver temas</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="cycle-row" aria-label="Ciclo prático">
+        <p class="cycle-label">Ciclo prático</p>
+        <ol>
+          {cycle.map((c) => <li>{c}</li>)}
+        </ol>
+      </div>
+
+      <div class="section-head section-head--center">
+        <p class="eyebrow">Benefícios</p>
+        <h2>Equipes mais preparadas, negócios mais fortes!</h2>
+      </div>
+      <ul class="hl-grid">
+        {
+          highlights.map((h) => (
+            <li class="card">
+              <span class="icon-badge icon-badge--gold">
+                <Icon name={h.icon} />
+              </span>
+              <span>{h.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="temas">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">O que oferecemos?</p>
+        <h2>Metodologias alinhadas às melhores práticas do mercado</h2>
+        <p class="what">
+          Treinamentos em ferramentas e metodologias de gestão de negócios e da qualidade, alinhados às melhores práticas
+          do mercado, voltados para o desenvolvimento de líderes, equipes e processos, contribuindo para a
+          sustentabilidade e competitividade da sua organização.
+        </p>
+        <div class="formats">
+          <span><Icon name="presentation" size={20} /> Presencial</span>
+          <span><Icon name="messages" size={20} /> Online</span>
+        </div>
+      </div>
+      <aside class="card topics">
+        <h2 class="topics-title">Principais temas</h2>
+        <CheckList items={trainingTopics} />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Steps eyebrow="Passo a passo" title="Como funciona?" steps={steps} />
+    </div>
+  </section>
+
+  <CtaBlock
+    eyebrow="Treinamentos sob medida"
+    title="Investir em conhecimento é construir um futuro melhor!"
+    text="Fale com a equipe da Strategic Manager Consulting e monte um programa de capacitação alinhado aos desafios da sua empresa."
+  />
+</BaseLayout>
+
+<style>
+  .cycle-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .cycle-label {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .cycle-row ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .cycle-row li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: var(--navy-900);
+    color: var(--white);
+    font-family: var(--font-head);
+    font-weight: 700;
+  }
+  .cycle-row li:last-child {
+    background: var(--gold-500);
+    color: var(--navy-950);
+  }
+  .cycle-row li:not(:last-child)::after {
+    content: '→';
+    margin-left: 0.25rem;
+    color: var(--gold-500);
+  }
+  .hl-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+  }
+  .hl-grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.35;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .what {
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+  }
+  .formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .formats span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-weight: 600;
+    color: var(--navy-900);
+  }
+  .formats :global(svg) {
+    color: var(--gold-600);
+  }
+  .topics {
+    padding: 2.25rem;
+    border-top: 4px solid var(--gold-500);
+  }
+  .topics-title {
+    font-size: 1.45rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 1000px) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,150 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { footerLinks, site, whatsappLink } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container top">
+    <div class="about">
+      <Logo variant="light" showTagline={false} />
+      <p class="signature">{site.signature}</p>
+      <p>{site.institutional}</p>
+    </div>
+
+    <div>
+      <h2 class="col-title">Links rápidos</h2>
+      <ul class="links">
+        {footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="col-title">Contatos diretos</h2>
+      <ul class="contacts">
+        <li>
+          <a href={whatsappLink()} target="_blank" rel="noopener">
+            <Icon name="message-circle" size={20} />
+            <span><small>Telefone / WhatsApp</small>{site.phoneDisplay}</span>
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`}>
+            <Icon name="mail" size={20} />
+            <span><small>E-mail</small>{site.email}</span>
+          </a>
+        </li>
+      </ul>
+      <a href="/contato" class="btn">Fale com a Gente</a>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="container bottom-inner">
+      <p class="closing">{site.bottomLine}</p>
+      <p>© {year} {site.name}. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy-950);
+    color: #a9b8cc;
+    font-size: 0.95rem;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1.3fr 1.4fr 1fr;
+    gap: 3rem;
+    padding-block: 4rem 3rem;
+  }
+  .signature {
+    margin: 1.25rem 0 0.75rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold-500);
+  }
+  .col-title {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1.1rem;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+  .links li {
+    break-inside: avoid;
+    margin-bottom: 0.5rem;
+  }
+  a {
+    color: #c9d5e5;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--gold-500);
+  }
+  .contacts {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .contacts a {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    word-break: break-word;
+  }
+  .contacts :global(svg) {
+    color: var(--gold-500);
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+  .contacts small {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #7f93ad;
+  }
+  .btn:hover {
+    color: var(--navy-950);
+  }
+  .btn {
+    color: var(--navy-950);
+  }
+  .bottom {
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .bottom p {
+    margin: 0;
+  }
+  .closing {
+    color: var(--white);
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .top {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

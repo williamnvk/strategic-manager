@@ -1,0 +1,276 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CheckList from '../../components/CheckList.astro';
+import Steps from '../../components/Steps.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { isoPages, normCards, type IsoPage } from '../../data/site';
+
+export const getStaticPaths = (() =>
+  isoPages.map((page) => ({ params: { slug: page.slug }, props: { page } }))) satisfies GetStaticPaths;
+
+interface Props {
+  page: IsoPage;
+}
+
+const { page } = Astro.props;
+const related = normCards.filter((n) => n.code !== page.code);
+---
+
+<BaseLayout title={page.seoTitle} description={page.seoDescription}>
+  <PageHero
+    eyebrow={page.eyebrow}
+    title={page.title}
+    subtitle={page.subtitle}
+    description={page.description}
+    icon={page.icon}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Serviços & Normas', href: '/servicos' },
+      { label: page.code },
+    ]}
+  >
+    <div class="btn-row">
+      <a href="/contato" class="btn">Fale com a Gente <Icon name="arrow-right" size={18} /></a>
+      <a href="#como-ajudamos" class="btn btn--ghost">Como podemos ajudar</a>
+    </div>
+  </PageHero>
+
+  <!-- Benefícios em destaque -->
+  <section class="highlights-wrap" aria-label="Benefícios em destaque">
+    <div class="container">
+      <ul class="highlights" style={`--n:${page.highlights.length}`}>
+        {
+          page.highlights.map((h) => (
+            <li>
+              <Icon name="check" size={18} strokeWidth={2.5} />
+              <span>{h}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- O que é + benefícios -->
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">{page.code}</p>
+        <h2>{page.whatIsTitle}</h2>
+        <p class="what">{page.whatIs}</p>
+
+        {
+          page.sequence && (
+            <div class="sequence">
+              <p class="seq-label">{page.sequence.label}</p>
+              <ol>
+                {page.sequence.items.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ol>
+            </div>
+          )
+        }
+
+        {
+          page.slogans.map((s) => (
+            <blockquote class="slogan">
+              <p>{s}</p>
+            </blockquote>
+          ))
+        }
+      </div>
+
+      <aside class="card benefits">
+        <h2 class="benefits-title">{page.benefitsTitle}</h2>
+        <CheckList items={page.benefits} />
+      </aside>
+    </div>
+  </section>
+
+  <!-- Como ajudamos -->
+  <section class="section section--tint" id="como-ajudamos">
+    <div class="container">
+      <Steps eyebrow="Como ajudamos" title={page.stepsTitle} steps={page.steps} />
+    </div>
+  </section>
+
+  <CtaBlock eyebrow={page.code} title={page.closing.title} text={page.closing.text} />
+
+  <!-- Outras normas -->
+  <section class="section related" aria-labelledby="outras-normas">
+    <div class="container">
+      <h2 id="outras-normas" class="related-title">Conheça outras normas</h2>
+      <ul class="related-list">
+        {
+          related.map((n) => (
+            <li>
+              <a href={n.href}>
+                <Icon name={n.icon} size={20} />
+                <span>
+                  <strong>{n.code}</strong> {n.name}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .highlights-wrap {
+    position: relative;
+    z-index: 2;
+    margin-top: -2rem;
+  }
+  .highlights {
+    list-style: none;
+    margin: 0;
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+    gap: 0.75rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .highlights li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--navy-900);
+  }
+  .highlights li :global(svg) {
+    flex-shrink: 0;
+    color: var(--gold-600);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .what {
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+  }
+  .sequence {
+    margin: 2rem 0;
+  }
+  .seq-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.75rem;
+  }
+  .sequence ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .sequence li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--navy-900);
+    color: var(--white);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .slogan {
+    margin: 1.5rem 0 0;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-left: 4px solid var(--gold-500);
+  }
+  .slogan p {
+    margin: 0;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--navy-900);
+  }
+  .benefits {
+    padding: 2.25rem;
+    border-top: 4px solid var(--gold-500);
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+  .benefits-title {
+    font-size: 1.45rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .related {
+    padding-top: 0;
+  }
+  .related-title {
+    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+  }
+  .related-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+  }
+  .related-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .related-list a:hover {
+    border-color: var(--gold-500);
+    background: var(--navy-50);
+  }
+  .related-list :global(svg) {
+    color: var(--navy-700);
+    flex-shrink: 0;
+  }
+  .related-list strong {
+    color: var(--navy-900);
+  }
+
+  @media (max-width: 1000px) {
+    .highlights {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .benefits {
+      position: static;
+    }
+  }
+</style>

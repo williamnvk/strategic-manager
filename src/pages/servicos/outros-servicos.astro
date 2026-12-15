@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { otherServices } from '../../data/site';
+---
+
+<BaseLayout
+  title="Outros Serviços Especializados"
+  description="Auditorias de primeira e segunda parte, auditoria de conformidade legal, ESG, OEA, Planejamento Estratégico, Portaria INMETRO 200 e IEC 679 (atmosfera explosiva)."
+>
+  <PageHero
+    eyebrow="Soluções especializadas"
+    title="Outros Serviços Especializados"
+    subtitle="Soluções técnicas e estratégicas complementares para apoiar auditorias, governança, segurança e requisitos setoriais da sua organização."
+    icon="layers"
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Serviços & Normas', href: '/servicos' },
+      { label: 'Outros Serviços' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container grid grid--3">
+      {
+        otherServices.map((s) => (
+          <article class="card service">
+            <span class="icon-badge icon-badge--gold">
+              <Icon name={s.icon} />
+            </span>
+            <h2>{s.title}</h2>
+            <p>{s.text}</p>
+          </article>
+        ))
+      }
+      <article class="card service service--cta">
+        <h2>Precisa de outra solução?</h2>
+        <p>Conte-nos o desafio da sua empresa e desenhamos uma solução sob medida.</p>
+        <a href="/contato" class="btn">
+          Fale com a Gente <Icon name="arrow-right" size={18} />
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <CtaBlock />
+</BaseLayout>
+
+<style>
+  .service {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .service h2 {
+    font-size: 1.2rem;
+    margin-top: 1.25rem;
+  }
+  .service p {
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .service--cta {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    color: #c9d5e5;
+    justify-content: center;
+  }
+  .service--cta h2 {
+    color: var(--white);
+    margin-top: 0;
+  }
+  .service--cta p {
+    color: #c9d5e5;
+    margin-bottom: 1.5rem;
+  }
+</style>

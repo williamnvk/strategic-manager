@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
+import NormCard from '../../components/NormCard.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { normCards, otherServices } from '../../data/site';
+
+const categories: { icon: IconName; title: string; text: string; href: string; cta: string }[] = [
+  {
+    icon: 'scale',
+    title: 'Conformidade Legal e Auditorias',
+    text: 'Diagnóstico de conformidade legal, auditorias de primeira e segunda parte e auditorias de conformidade.',
+    href: '/servicos/conformidade-legal',
+    cta: 'Diagnóstico de Conformidade Legal',
+  },
+  {
+    icon: 'compass',
+    title: 'Soluções Técnicas e Estratégicas',
+    text: 'ESG, OEA, Planejamento Estratégico, Portaria INMETRO 200 e IEC 679.',
+    href: '/servicos/outros-servicos',
+    cta: 'Outros Serviços',
+  },
+  {
+    icon: 'graduation-cap',
+    title: 'Treinamentos',
+    text: 'Ferramentas de gestão de negócios e da qualidade (PDCA, 5S, FMEA, MASP, KPIs e mais).',
+    href: '/treinamentos',
+    cta: 'Ver Treinamentos',
+  },
+];
+---
+
+<BaseLayout
+  title="Serviços & Normas"
+  description="Sistemas de gestão ISO, auditorias, diagnóstico de conformidade legal, soluções técnicas e treinamentos com foco em resultados reais."
+>
+  <PageHero
+    eyebrow="Serviços & Normas"
+    title="Sistemas de Gestão, Auditoria e Consultoria"
+    subtitle="Oferecemos soluções completas para estruturar sistemas de gestão, conduzir auditorias, garantir conformidade legal e capacitar equipes com foco em resultados reais."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Serviços & Normas' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Categoria 1</p>
+        <h2>Sistemas de Gestão ISO e Certificações</h2>
+        <p>ISO 9001, ISO 10002, ISO 14001, ISO 22301, ISO 37001, ISO 39001, ISO 41001, ISO 45001 e IATF 16949.</p>
+      </div>
+      <div class="grid grid--3">
+        {normCards.map((n) => <NormCard {...n} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Mais soluções</p>
+        <h2>Conformidade, estratégia e capacitação</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          categories.map((c) => (
+            <article class="card cat">
+              <span class="icon-badge">
+                <Icon name={c.icon} />
+              </span>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              <a href={c.href} class="link">
+                {c.cta} <Icon name="arrow-right" size={16} />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+
+      <ul class="chips chips--light extra">
+        {otherServices.map((s) => <li>{s.title}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBlock />
+</BaseLayout>
+
+<style>
+  .cat {
+    display: flex;
+    flex-direction: column;
+  }
+  .cat h3 {
+    margin-top: 1.25rem;
+  }
+  .cat p {
+    color: var(--ink-soft);
+    flex: 1;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 700;
+    color: var(--gold-600);
+    text-decoration: none;
+  }
+  .link:hover {
+    gap: 0.6rem;
+  }
+  .extra {
+    margin-top: 2.5rem;
+  }
+</style>

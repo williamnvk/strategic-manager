@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
+import Steps from '../../components/Steps.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { defaultSteps } from '../../data/site';
+
+const norms: { id: string; icon: IconName; code: string; name: string; text: string }[] = [
+  {
+    id: 'iso-22301',
+    icon: 'life-buoy',
+    code: 'ISO 22301',
+    name: 'Continuidade de Negócios',
+    text: 'Estrutura a capacidade da organização de se preparar, responder e recuperar-se de interrupções críticas, garantindo a continuidade das operações essenciais.',
+  },
+  {
+    id: 'iatf-16949',
+    icon: 'factory',
+    code: 'IATF 16949',
+    name: 'Qualidade Automotiva',
+    text: 'Foco em prevenção de defeitos, redução de variações e desperdícios e melhoria contínua em organizações da cadeia produtiva automotiva.',
+  },
+];
+---
+
+<BaseLayout
+  title="ISO 22301 e IATF 16949 — Outras Normas e Certificações"
+  description="Continuidade de negócios (ISO 22301) e qualidade automotiva (IATF 16949): implantação, capacitação e preparação para certificação."
+>
+  <PageHero
+    eyebrow="Normas e certificações"
+    title="Outras Normas e Certificações de Gestão"
+    subtitle="Resiliência operacional e excelência na cadeia automotiva, com a mesma metodologia prática da Strategic Manager."
+    icon="award"
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Serviços & Normas', href: '/servicos' },
+      { label: 'Outras Normas' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container grid grid--2">
+      {
+        norms.map((n) => (
+          <article class="card norm" id={n.id}>
+            <div class="head">
+              <span class="icon-badge icon-badge--gold">
+                <Icon name={n.icon} size={28} />
+              </span>
+              <span class="code">{n.code}</span>
+            </div>
+            <h2>
+              {n.code} – {n.name}
+            </h2>
+            <p>{n.text}</p>
+            <a href="/contato" class="btn btn--navy">
+              Fale com a Gente <Icon name="arrow-right" size={18} />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <Steps eyebrow="Como ajudamos" title="Como a Strategic Manager pode ajudar?" steps={defaultSteps} />
+    </div>
+  </section>
+
+  <CtaBlock />
+</BaseLayout>
+
+<style>
+  .norm {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 4px solid var(--gold-500);
+  }
+  .head {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .code {
+    font-family: var(--font-head);
+    font-weight: 800;
+    color: var(--navy-800);
+    letter-spacing: 0.06em;
+  }
+  h2 {
+    font-size: 1.6rem;
+  }
+  p {
+    color: var(--ink-soft);
+    font-size: 1.08rem;
+    margin-bottom: 2rem;
+  }
+  .btn {
+    margin-top: auto;
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+interface Props {
+  code: string;
+  name: string;
+  text: string;
+  href: string;
+  icon: IconName;
+}
+const { code, name, text, href, icon } = Astro.props;
+---
+
+<a href={href} class="norm card">
+  <div class="top">
+    <span class="icon-badge"><Icon name={icon} /></span>
+    <span class="code">{code}</span>
+  </div>
+  <h3>{name}</h3>
+  <p>{text}</p>
+  <span class="more">Saiba mais <Icon name="arrow-right" size={16} /></span>
+</a>
+
+<style>
+  .norm {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--ink);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s,
+      border-color 0.2s;
+  }
+  .norm:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--gold-500);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .code {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--navy-800);
+    background: var(--navy-50);
+    border: 1px solid var(--line);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+  }
+  h3 {
+    margin-bottom: 0.5rem;
+  }
+  p {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    flex: 1;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--gold-600);
+  }
+  .norm:hover .more {
+    gap: 0.6rem;
+  }
+</style>

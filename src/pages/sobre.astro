@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+
+const brandPillars: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'briefcase', title: 'Experiência', text: 'Visão prática aplicada a diferentes realidades operacionais e exigências de mercado.' },
+  { icon: 'book-open-check', title: 'Conhecimento', text: 'Domínio de normas, metodologias de gestão e requisitos legais para orientar decisões seguras.' },
+  { icon: 'chart-up', title: 'Resultados', text: 'Foco em ganhos concretos de eficiência, conformidade, reputação e sustentabilidade do negócio.' },
+];
+
+const services: { icon: IconName; label: string }[] = [
+  { icon: 'clipboard-check', label: 'Auditoria' },
+  { icon: 'handshake', label: 'Assessoria' },
+  { icon: 'lightbulb', label: 'Consultoria' },
+  { icon: 'graduation-cap', label: 'Treinamento' },
+];
+---
+
+<BaseLayout
+  title="Sobre Nós"
+  description="Conheça a Strategic Manager Consulting: auditoria, assessoria, consultoria e treinamento para transformar conhecimento em resultados consistentes e duradouros."
+>
+  <PageHero
+    eyebrow="Sobre Nós"
+    title="Parceiro da sua empresa em todas as etapas da gestão."
+    subtitle="A Strategic Manager Consulting atua com auditoria, assessoria, consultoria e treinamento para ajudar organizações a transformarem conhecimento em resultados consistentes e duradouros."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Sobre Nós' }]}
+  >
+    <ul class="chips">
+      {services.map((s) => <li>{s.label}</li>)}
+    </ul>
+  </PageHero>
+
+  <section class="section">
+    <div class="container approach">
+      <div>
+        <p class="eyebrow">Nossa abordagem</p>
+        <h2>Rigor técnico aliado à realidade prática de cada operação.</h2>
+      </div>
+      <div class="approach-text">
+        <p class="lead">
+          Acreditamos que a boa gestão alia rigor técnico à realidade prática de cada operação.
+        </p>
+        <p>
+          Trabalhamos lado a lado com lideranças e equipes para organizar processos, mitigar riscos, cumprir normas e
+          construir culturas orientadas para a qualidade, a ética, a segurança e a sustentabilidade.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">Pilares da marca</p>
+        <h2>Experiência | Conhecimento | Resultados</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          brandPillars.map((p) => (
+            <article class="card pillar">
+              <span class="icon-badge icon-badge--gold">
+                <Icon name={p.icon} />
+              </span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container moves">
+      <p class="eyebrow">O que nos move</p>
+      <p class="moves-text">
+        Pessoas, processos, qualidade e resultados — sempre com foco em um futuro mais competitivo e seguro para o seu
+        negócio.
+      </p>
+    </div>
+  </section>
+
+  <CtaBlock />
+</BaseLayout>
+
+<style>
+  .approach {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .approach-text .lead {
+    color: var(--navy-900);
+    font-weight: 600;
+  }
+  .approach-text p:last-child {
+    color: var(--ink-soft);
+  }
+  .pillar h3 {
+    margin-top: 1.25rem;
+    font-size: 1.35rem;
+  }
+  .pillar p {
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .moves {
+    text-align: center;
+    max-width: 900px;
+  }
+  .moves .eyebrow::before {
+    display: none;
+  }
+  .moves-text {
+    font-family: var(--font-head);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--white);
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .approach {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

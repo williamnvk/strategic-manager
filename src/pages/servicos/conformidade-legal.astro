@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
+import CheckList from '../../components/CheckList.astro';
+import Steps from '../../components/Steps.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+
+const areas: { icon: IconName; label: string }[] = [
+  { icon: 'leaf', label: 'Ambiental' },
+  { icon: 'briefcase', label: 'Trabalhista' },
+  { icon: 'hard-hat', label: 'Saúde e Segurança do Trabalho' },
+  { icon: 'cog', label: 'Operacional' },
+  { icon: 'factory', label: 'Setorial' },
+  { icon: 'clipboard-list', label: 'Outros requisitos aplicáveis' },
+];
+
+const benefits = [
+  'Identificação de requisitos legais aplicáveis',
+  'Avaliação do grau de conformidade',
+  'Mapeamento de riscos e não conformidades',
+  'Plano de ação com orientações práticas',
+  'Prevenção de multas e sanções',
+  'Suporte na implementação das adequações',
+  'Mais tranquilidade para a gestão',
+];
+
+const steps = [
+  'Levantamento de informações',
+  'Análise dos requisitos legais',
+  'Diagnóstico e relatório',
+  'Plano de ação com recomendações',
+  'Acompanhamento e suporte para implementação',
+];
+
+const principle = ['Identificar', 'Adequar', 'Prevenir', 'Proteger'];
+---
+
+<BaseLayout
+  title="Diagnóstico de Conformidade Legal"
+  description="Diagnóstico de conformidade legal: identificamos requisitos aplicáveis, avaliamos o atendimento e entregamos um plano de ação para reduzir riscos, multas e sanções."
+>
+  <PageHero
+    eyebrow="Conformidade legal hoje, tranquilidade sempre."
+    title="Diagnóstico de Conformidade Legal"
+    subtitle="Sua empresa em conformidade. Menos riscos, mais segurança para crescer."
+    description="Identificamos os requisitos legais aplicáveis ao seu negócio, avaliamos o atendimento e apontamos oportunidades de adequação, com soluções práticas e eficientes."
+    icon="scale"
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Serviços & Normas', href: '/servicos' },
+      { label: 'Conformidade Legal' },
+    ]}
+  >
+    <div class="btn-row">
+      <a href="/contato" class="btn">Solicitar diagnóstico <Icon name="arrow-right" size={18} /></a>
+      <a href="#como-funciona" class="btn btn--ghost">Como funciona</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="principle">
+        <p class="principle-text">Identificar, adequar, prevenir e proteger faz parte de uma gestão inteligente.</p>
+        <ol>
+          {principle.map((p) => <li>{p}</li>)}
+        </ol>
+      </div>
+
+      <div class="section-head">
+        <p class="eyebrow">Áreas avaliadas</p>
+        <h2>Sua empresa está em conformidade?</h2>
+      </div>
+      <ul class="areas">
+        {
+          areas.map((a) => (
+            <li class="card">
+              <span class="icon-badge">
+                <Icon name={a.icon} />
+              </span>
+              <span>{a.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">O que é?</p>
+        <h2>Uma análise completa da legislação aplicável à sua empresa</h2>
+        <p class="what">
+          É uma análise completa da legislação aplicável à sua empresa, verificando o nível de atendimento e
+          identificando gaps, riscos e oportunidades de melhoria. O resultado é um plano de ação personalizado para manter
+          o seu negócio em conformidade.
+        </p>
+      </div>
+      <aside class="card benefits">
+        <h2 class="benefits-title">Principais benefícios</h2>
+        <CheckList items={benefits} />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <Steps eyebrow="Passo a passo" title="Como funciona?" steps={steps} />
+    </div>
+  </section>
+
+  <CtaBlock
+    eyebrow="Conformidade hoje. Oportunidades sempre."
+    title="Gestão responsável é investimento no futuro!"
+    text="Fale com a equipe da Strategic Manager Consulting e descubra o nível de conformidade legal da sua empresa, com um plano de ação claro e prático."
+  />
+</BaseLayout>
+
+<style>
+  .principle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem 2rem;
+    margin-bottom: 4rem;
+    border-radius: var(--radius);
+    background: var(--gold-100);
+    border: 1px solid #f1dca8;
+  }
+  .principle-text {
+    margin: 0;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--navy-900);
+    max-width: 40ch;
+  }
+  .principle ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .principle li {
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background: var(--navy-900);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .areas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1rem;
+  }
+  .areas li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--navy-900);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .what {
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+  }
+  .benefits {
+    padding: 2.25rem;
+    border-top: 4px solid var(--gold-500);
+  }
+  .benefits-title {
+    font-size: 1.45rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 1000px) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

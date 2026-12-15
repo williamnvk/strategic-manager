@@ -1,0 +1,120 @@
+---
+/**
+ * Ícones do site (Lucide). Use pelo nome definido em `iconMap`.
+ */
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  BookOpenCheck,
+  Briefcase,
+  Building,
+  ChartColumnIncreasing,
+  ChartLine,
+  Check,
+  ChevronDown,
+  CircleDollarSign,
+  ClipboardCheck,
+  ClipboardList,
+  Cog,
+  Compass,
+  Factory,
+  FileSearch,
+  Flame,
+  GraduationCap,
+  Handshake,
+  HardHat,
+  HeartHandshake,
+  HeartPulse,
+  Layers,
+  Leaf,
+  LifeBuoy,
+  Lightbulb,
+  ListChecks,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  MessagesSquare,
+  Phone,
+  Presentation,
+  RefreshCw,
+  Route,
+  Scale,
+  Search,
+  Send,
+  Ship,
+  ShieldCheck,
+  Sprout,
+  Target,
+  TrendingUp,
+  Truck,
+  Users,
+  X,
+} from '@lucide/astro';
+
+const iconMap = {
+  'arrow-right': ArrowRight,
+  award: Award,
+  'badge-check': BadgeCheck,
+  'book-open-check': BookOpenCheck,
+  briefcase: Briefcase,
+  building: Building,
+  'chart-up': ChartColumnIncreasing,
+  'chart-line': ChartLine,
+  check: Check,
+  'chevron-down': ChevronDown,
+  dollar: CircleDollarSign,
+  'clipboard-check': ClipboardCheck,
+  'clipboard-list': ClipboardList,
+  cog: Cog,
+  compass: Compass,
+  factory: Factory,
+  'file-search': FileSearch,
+  flame: Flame,
+  'graduation-cap': GraduationCap,
+  handshake: Handshake,
+  'hard-hat': HardHat,
+  'heart-handshake': HeartHandshake,
+  'heart-pulse': HeartPulse,
+  layers: Layers,
+  leaf: Leaf,
+  'life-buoy': LifeBuoy,
+  lightbulb: Lightbulb,
+  'list-checks': ListChecks,
+  mail: Mail,
+  'map-pin': MapPin,
+  menu: Menu,
+  'message-circle': MessageCircle,
+  messages: MessagesSquare,
+  phone: Phone,
+  presentation: Presentation,
+  refresh: RefreshCw,
+  route: Route,
+  scale: Scale,
+  search: Search,
+  send: Send,
+  ship: Ship,
+  'shield-check': ShieldCheck,
+  sprout: Sprout,
+  target: Target,
+  'trending-up': TrendingUp,
+  truck: Truck,
+  users: Users,
+  x: X,
+} as const;
+
+export type IconName = keyof typeof iconMap;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  strokeWidth?: number;
+}
+
+const { name, size = 24, class: className, strokeWidth = 1.75 } = Astro.props;
+const Component = iconMap[name];
+---
+
+<Component size={size} class={className} stroke-width={strokeWidth} aria-hidden="true" focusable="false" />

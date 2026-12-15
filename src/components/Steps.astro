@@ -1,0 +1,109 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  steps: string[];
+  closing?: string;
+}
+const { eyebrow = 'Metodologia', title, intro, steps, closing } = Astro.props;
+---
+
+<div class="steps-block">
+  <div class="section-head section-head--center">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2>{title}</h2>
+    {intro && <p>{intro}</p>}
+  </div>
+  <ol class="steps" style={`--n:${steps.length}`}>
+    {
+      steps.map((s, i) => (
+        <li>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="label">{s}</span>
+        </li>
+      ))
+    }
+  </ol>
+  {closing && <p class="closing">{closing}</p>}
+</div>
+
+<style>
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+    gap: 1.25rem;
+    counter-reset: s;
+  }
+  .steps li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 2.35rem;
+    right: -1.25rem;
+    width: 1.25rem;
+    height: 2px;
+    background: var(--gold-500);
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--navy-900);
+    color: var(--gold-500);
+    font-family: var(--font-head);
+    font-weight: 800;
+  }
+  .label {
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.35;
+  }
+  .closing {
+    margin: 2.5rem 0 0;
+    text-align: center;
+    font-family: var(--font-head);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+  }
+  @media (max-width: 1000px) {
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    .steps li {
+      flex-direction: row;
+      align-items: center;
+      padding: 1rem 1.25rem;
+    }
+    .steps li:not(:last-child)::after {
+      top: auto;
+      bottom: -0.85rem;
+      right: auto;
+      left: calc(1.25rem + 23px);
+      width: 2px;
+      height: 0.85rem;
+    }
+    .num {
+      flex-shrink: 0;
+    }
+  }
+</style>

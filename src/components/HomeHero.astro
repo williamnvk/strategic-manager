@@ -1,0 +1,341 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import curitiba from '../assets/curitiba.webp';
+import qualidade from '../assets/qualidade.webp';
+import treinamentos from '../assets/treinamentos.webp';
+
+const slides = [
+  {
+    photo: curitiba,
+    label: 'Gestão estratégica',
+    eyebrow: 'Consultoria em gestão empresarial',
+    title: 'Gestão estratégica.',
+    accent: 'Resultados reais.',
+    text: 'Consultoria, auditoria e treinamentos para aprimorar processos, reduzir riscos e preparar sua empresa para as normas ISO.',
+    action: 'Conheça nossas soluções',
+    href: '#solucoes',
+  },
+  {
+    photo: qualidade,
+    label: 'Normas e certificações',
+    eyebrow: 'Auditorias e normas ISO',
+    title: 'Do diagnóstico',
+    accent: 'à certificação.',
+    text: 'Avaliamos seus processos e definimos um plano de ação para atender aos requisitos de cada norma.',
+    action: 'Conheça as normas',
+    href: '#normas',
+  },
+  {
+    photo: treinamentos,
+    label: 'Treinamentos',
+    eyebrow: 'Treinamentos corporativos',
+    title: 'Conhecimento',
+    accent: 'na prática.',
+    text: 'Treinamentos presenciais e online para que sua equipe aplique ferramentas de gestão e qualidade no dia a dia.',
+    action: 'Ver treinamentos',
+    href: '/treinamentos',
+  },
+];
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="hero on-dark" aria-label="Destaques" aria-roledescription="carrossel" data-hero>
+  <div class="slides" aria-live="polite">
+    {slides.map((slide, index) => {
+      const Title = index === 0 ? 'h1' : 'h2';
+      return (
+        <div class="slide" inert={index !== 0} role="group" aria-label={`${index + 1} de ${slides.length}`}>
+          <div class="art">
+            <Image src={slide.photo} alt="" widths={[720, 1080, 1440, slide.photo.width]}
+              sizes={index === 0 ? '(max-width: 700px) 900px, (max-width: 1440px) 1500px, 100vw' : '(max-width: 1150px) 1150px, 72vw'}
+              quality={85} loading="eager" decoding="sync" fetchpriority={index === 0 ? 'high' : 'low'} class="photo" />
+          </div>
+          <div class="container copy">
+            <p class="eyebrow">{slide.eyebrow}</p>
+            <Title class="headline">{slide.title} <em>{slide.accent}</em></Title>
+            <p class="summary">{slide.text}</p>
+            <div class="btn-row">
+              <a href={slide.href} class="btn">
+                {slide.action} <Icon name={slide.href.startsWith('#') ? 'arrow-down' : 'arrow-right'} size={19} />
+              </a>
+              <a href="/contato" class="btn btn--ghost">Fale com um especialista <Icon name="arrow-up-right" size={19} /></a>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <div class="container controls" hidden>
+    <div class="choices" role="group" aria-label="Escolher destaque">
+      {slides.map((slide, index) => (
+        <button type="button" class="choice" data-choice aria-pressed={index === 0} aria-label={slide.label}>
+          <span class="number">{number(index)}</span>
+          <span class="name">{slide.label}</span>
+        </button>
+      ))}
+    </div>
+    <div class="arrows">
+      <button type="button" aria-label="Destaque anterior" data-prev><Icon name="arrow-left" size={21} /></button>
+      <button type="button" aria-label="Próximo destaque" data-next><Icon name="arrow-right" size={21} /></button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const slides = hero.querySelectorAll<HTMLElement>('.slide');
+  const choices = hero.querySelectorAll<HTMLButtonElement>('[data-choice]');
+  let current = 0;
+
+  function show(index: number) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== current;
+      choices[i].setAttribute('aria-pressed', String(i === current));
+    });
+  }
+
+  choices.forEach((button, index) => button.addEventListener('click', () => show(index)));
+  hero.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+  hero.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+  hero.querySelector<HTMLElement>('.controls')!.hidden = false;
+
+  let start: Touch | undefined;
+  hero.addEventListener('touchstart', (event) => {
+    start = event.touches.length === 1 ? event.touches[0] : undefined;
+  }, { passive: true });
+  hero.addEventListener('touchend', (event) => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = undefined;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 2) show(current + (dx < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--navy-950);
+    color: white;
+    overflow: hidden;
+  }
+  .slides {
+    display: grid;
+    min-height: clamp(635px, 79svh, 865px);
+  }
+  .slide {
+    grid-area: 1 / 1;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    padding-block: calc(var(--header-h) + 3.5rem) 9rem;
+    transition: opacity 0.55s ease, visibility 0.55s;
+  }
+  .slide[inert] {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .art, .slide::after {
+    position: absolute;
+    inset: 0 0 0 auto;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    z-index: -1;
+  }
+  .photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 91% 37%;
+  }
+  .slide::after {
+    content: '';
+    background:
+      linear-gradient(0deg, rgb(3 14 28 / 93%), transparent 32%, transparent 76%, rgb(3 14 28 / 55%)),
+      linear-gradient(90deg, rgb(4 17 34 / 87%), rgb(4 17 34 / 70%) 40%, transparent 69%);
+  }
+  .slide:not(:first-child) .art {
+    width: 72%;
+    mask-image: linear-gradient(90deg, transparent, black 56%);
+  }
+  .slide:not(:first-child) .photo { object-position: 44% 35%; }
+  .slide:not(:first-child)::after {
+    background:
+      linear-gradient(0deg, rgb(3 14 28 / 95%), transparent 35%, transparent 62%, rgb(3 14 28 / 85%)),
+      linear-gradient(90deg, var(--navy-950) 6%, rgb(4 17 34 / 78%) 39%, transparent 72%);
+  }
+  .copy {
+    transition: transform 0.65s cubic-bezier(.2,.65,.3,1);
+  }
+  .slide[inert] .copy { transform: translateY(14px); }
+  .slide:not([inert]) .photo {
+    animation: approach 5s cubic-bezier(.17,.7,.38,1) both;
+  }
+  @keyframes approach {
+    from { transform: scale(1.045); }
+    to { transform: scale(1); }
+  }
+  .eyebrow {
+    margin: 0 0 1.45rem;
+    font-size: clamp(0.68rem, 0.88vw, 0.8rem);
+    letter-spacing: 0.19em;
+    color: #ffd17a;
+  }
+  .headline {
+    font-size: clamp(2.75rem, 5.55vw, 5.3rem);
+    letter-spacing: -0.058em;
+    line-height: 1.05;
+    color: white;
+    font-weight: 600;
+    margin: 0 0 1.55rem;
+  }
+  .headline em {
+    display: block;
+    color: var(--gold-500);
+    font: italic 400 1.23em/1 var(--font-accent);
+    letter-spacing: -0.025em;
+  }
+  .summary {
+    font-size: clamp(1rem, 1.27vw, 1.18rem);
+    max-width: min(43vw, 35rem);
+    line-height: 1.62;
+    color: #e4eaf1;
+    margin-bottom: 2.15rem;
+  }
+  .btn { gap: 1rem; padding: 1.05rem 1.45rem; }
+  .btn--ghost {
+    --btn-bg: rgb(255 255 255 / 6%);
+    backdrop-filter: blur(10px);
+    border-color: rgb(255 255 255 / 55%);
+  }
+  .btn--ghost:hover { --btn-bg: rgb(255 255 255 / 17%); }
+  .controls:not([hidden]) {
+    position: absolute;
+    inset: auto 0 clamp(1.75rem, 4.4svh, 3.25rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  button {
+    border: 0;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+  .choices {
+    display: grid;
+    width: min(74%, 850px);
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2.2vw, 2.25rem);
+  }
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.1rem 0 0.15rem;
+    text-align: left;
+    color: #bec6d1;
+    font: 600 0.97rem var(--font-head);
+    transition: color 0.25s;
+  }
+  .choice::before, .choice::after {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    content: '';
+    background: rgb(255 255 255 / 32%);
+  }
+  .choice::after {
+    background: var(--gold-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s;
+  }
+  .choice[aria-pressed=true]::after { transform: scaleX(1); }
+  .choice[aria-pressed=true], .choice:hover { color: white; }
+  .number { font: 500 0.8rem var(--font-body); letter-spacing: 0.05em; }
+  .choice[aria-pressed=true] .number { color: var(--gold-500); }
+  .arrows { display: flex; gap: 0.8rem; }
+  .arrows button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 5%);
+    border: 1px solid rgb(255 255 255 / 55%);
+    transition: color 0.25s, background 0.25s, border-color 0.25s;
+  }
+  .arrows button:hover {
+    background: var(--gold-500);
+    border-color: var(--gold-500);
+    color: var(--navy-950);
+  }
+  @media (max-width: 1150px) {
+    .btn { padding: 0.95rem 1.1rem; gap: 0.55rem; font-size: 0.9rem; }
+    .choice { font-size: 0.86rem; gap: 0.6rem; }
+    .summary { max-width: 50vw; }
+
+  }
+  @media (min-width: 701px) and (max-width: 1050px) {
+    .slides { min-height: clamp(620px, 74svh, 720px); }
+    .slide:first-child .photo { object-position: 87% center; }
+    .slide:first-child::after {
+      background:
+        linear-gradient(0deg, rgb(3 14 28 / 95%), transparent 35%),
+        linear-gradient(90deg, rgb(4 17 34 / 95%), rgb(4 17 34 / 73%) 48%, transparent 80%);
+    }
+  }
+  @media (max-width: 900px) {
+    .choices { width: 78%; gap: 1rem; }
+    .choice { font-size: 0.8rem; gap: 0.4rem; }
+    .name { text-wrap: balance; }
+    .arrows button { width: 42px; height: 42px; }
+    .arrows { gap: 0.55rem; }
+    .headline { font-size: 6vw; }
+    .summary { max-width: 55vw; }
+  }
+  @media (max-width: 700px) {
+    .hero { --art: clamp(345px, 88vw, 410px); }
+    .slides { min-height: auto; }
+    .slide {
+      align-items: start;
+      padding-block: calc(var(--art) - 3.25rem) 6.8rem;
+    }
+    .slide .art, .slide:not(:first-child) .art {
+      width: 100%;
+      height: var(--art);
+      mask-image: none;
+    }
+    .slide:not(:first-child) .photo { object-position: 56% 30%; }
+    .slide:first-child .photo { object-position: 100% center; }
+    .slide:first-child .art { top: 2rem; height: calc(var(--art) - 2rem); }
+    .slide::after, .slide:not(:first-child)::after {
+      height: var(--art);
+      background: linear-gradient(0deg, var(--navy-950) 1%, transparent 47%, transparent 64%, var(--navy-950) 91%);
+    }
+    .eyebrow { font-size: clamp(0.55rem, 2.4vw, 0.7rem); margin-bottom: 0.9rem; letter-spacing: 0.13em; }
+    .headline { font-size: min(9.5vw, 3.4rem); margin-bottom: 1.1rem; }
+    .headline em { font-size: 1.35em; }
+    .summary { max-width: 32rem; margin-bottom: 1.45rem; line-height: 1.5; }
+    .btn-row { gap: 0.7rem; }
+    .controls:not([hidden]) { bottom: 1.7rem; }
+    .name { display: none; }
+    .choices { width: 52%; gap: 0.75rem; }
+    .choice { min-height: 44px; padding-top: 0.55rem; }
+    .arrows { margin-right: 3.3rem; }
+  }
+  @media (max-width: 570px) {
+    .btn { width: 100%; }
+  }
+  @media (max-width: 380px) {
+    .choices { width: 42%; }
+  }
+</style>

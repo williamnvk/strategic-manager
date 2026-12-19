@@ -30,80 +30,62 @@ const { eyebrow = 'Metodologia', title, intro, steps, closing } = Astro.props;
 
 <style>
   .steps {
+    display: grid;
     list-style: none;
     padding: 0;
     margin: 0;
-    display: grid;
-    grid-template-columns: repeat(var(--n), 1fr);
-    gap: 1.25rem;
-    counter-reset: s;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   }
-  .steps li {
-    position: relative;
+  li {
     display: flex;
+    position: relative;
+    align-items: center;
     flex-direction: column;
-    gap: 1rem;
-    padding: 1.5rem;
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
+    gap: 1.2rem;
+    padding-inline: 0.9rem;
+    text-align: center;
   }
-  .steps li:not(:last-child)::after {
+  li:not(:last-child)::after {
     content: '';
     position: absolute;
-    top: 2.35rem;
-    right: -1.25rem;
-    width: 1.25rem;
-    height: 2px;
-    background: var(--gold-500);
+    top: 2rem;
+    left: calc(50% + 2.7rem);
+    width: calc(100% - 5.4rem);
+    height: 1px;
+    background: #d0ae6e;
   }
   .num {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 4rem;
+    height: 4rem;
     border-radius: 50%;
     background: var(--navy-900);
     color: var(--gold-500);
-    font-family: var(--font-head);
-    font-weight: 800;
+    font: italic 400 2.15rem/1 var(--font-accent);
+    flex-shrink: 0;
   }
   .label {
-    font-family: var(--font-head);
-    font-weight: 700;
+    font: 650 1.07rem/1.4 var(--font-head);
     color: var(--navy-900);
-    line-height: 1.35;
+    text-wrap: balance;
   }
   .closing {
     margin: 2.5rem 0 0;
     text-align: center;
-    font-family: var(--font-head);
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 700 1rem var(--font-head);
     color: var(--gold-600);
   }
-  @media (max-width: 1000px) {
-    .steps {
-      grid-template-columns: 1fr;
-      gap: 0.85rem;
+  @media (max-width: 1050px) {
+    .steps { grid-template-columns: 1fr; gap: 1.8rem; max-width: 34rem; margin-inline: auto; }
+    li { flex-direction: row; padding: 0; text-align: left; }
+    li:not(:last-child)::after {
+      top: calc(50% + 1.85rem);
+      left: 1.5rem;
+      width: 1px;
+      height: calc(100% - 1.9rem);
     }
-    .steps li {
-      flex-direction: row;
-      align-items: center;
-      padding: 1rem 1.25rem;
-    }
-    .steps li:not(:last-child)::after {
-      top: auto;
-      bottom: -0.85rem;
-      right: auto;
-      left: calc(1.25rem + 23px);
-      width: 2px;
-      height: 0.85rem;
-    }
-    .num {
-      flex-shrink: 0;
-    }
+    .num { width: 3rem; height: 3rem; font-size: 1.7rem; }
+    .label { font-size: 1rem; }
   }
 </style>

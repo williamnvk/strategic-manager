@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import curitiba from '../assets/curitiba.webp';
 import Icon from './Icon.astro';
 import { site, whatsappLink } from '../data/site';
 
@@ -9,22 +11,23 @@ interface Props {
 }
 
 const {
-  eyebrow,
-  title = 'Vamos conversar sobre o próximo passo da sua empresa?',
-  text = 'Fale com a equipe da Strategic Manager Consulting e descubra como estruturar processos, cumprir requisitos legais e alcançar resultados sustentáveis.',
+  eyebrow = 'Contato',
+  title,
+  text = 'Conte o que sua empresa precisa. Nossa equipe vai ajudar a definir os próximos passos.',
 } = Astro.props;
 ---
 
 <section class="section cta-wrap">
   <div class="container">
     <div class="cta on-dark">
+      <Image src={curitiba} alt="" widths={[640, 1000, 1440]} sizes="(max-width: 860px) 100vw, 90vw" />
       <div class="copy">
         {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-        <h2>{title}</h2>
+        <h2>{title ?? <Fragment>Vamos <em>conversar?</em></Fragment>}</h2>
         <p>{text}</p>
       </div>
       <div class="actions">
-        <a href="/contato" class="btn">Fale com a Gente <Icon name="arrow-right" size={18} /></a>
+        <a href="/contato" class="btn">Fale conosco <Icon name="arrow-right" size={18} /></a>
         <a href={whatsappLink()} class="contact-line" target="_blank" rel="noopener">
           <Icon name="message-circle" size={20} />
           {site.phoneDisplay}
@@ -49,12 +52,23 @@ const {
     grid-template-columns: 1.5fr 1fr;
     gap: 2.5rem;
     align-items: center;
-    padding: clamp(2rem, 5vw, 3.5rem);
+    padding: clamp(1.25rem, 5vw, 4.5rem);
     border-radius: var(--radius-lg);
-    background:
-      radial-gradient(circle at 100% 0%, rgb(224 165 38 / 0.25), transparent 45%),
-      linear-gradient(135deg, var(--navy-900), var(--navy-800));
-    color: #c9d5e5;
+    isolation: isolate;
+    background: var(--navy-950);
+    color: #dae4ef;
+  }
+  .cta img {
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.33;
+    mask-image: linear-gradient(90deg, transparent, black);
+  }
+  h2 em { color: var(--gold-500); }
+  .copy { max-width: 35rem;
   }
   h2 {
     color: var(--white);
@@ -86,6 +100,11 @@ const {
   }
   .contact-line:hover {
     color: var(--gold-500);
+  }
+  @media (max-width: 440px) {
+    .contact-line { font-size: 0.87rem; }
+    .actions { min-width: 0; }
+    .cta { gap: 1.5rem; }
   }
   @media (max-width: 860px) {
     .cta {

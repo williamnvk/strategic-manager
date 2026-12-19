@@ -32,10 +32,10 @@ export interface NavItem {
 }
 
 export const mainNav: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Sobre Nós', href: '/sobre' },
+  { label: 'Início', href: '/' },
+  { label: 'Sobre nós', href: '/sobre' },
   {
-    label: 'Serviços & Normas',
+    label: 'Serviços e normas',
     href: '/servicos',
     children: [
       { label: 'Visão geral', href: '/servicos' },
@@ -50,14 +50,13 @@ export const mainNav: NavItem[] = [
       { label: 'Outros Serviços', href: '/servicos/outros-servicos' },
     ],
   },
-  { label: 'Conformidade Legal', href: '/servicos/conformidade-legal' },
+  { label: 'Conformidade legal', href: '/servicos/conformidade-legal' },
   { label: 'Treinamentos', href: '/treinamentos' },
-  { label: 'Contato', href: '/contato' },
 ];
 
 export const footerLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Sobre Nós', href: '/sobre' },
+  { label: 'Início', href: '/' },
+  { label: 'Sobre nós', href: '/sobre' },
   { label: 'ISO 9001', href: '/servicos/iso-9001' },
   { label: 'ISO 10002', href: '/servicos/iso-10002' },
   { label: 'ISO 14001', href: '/servicos/iso-14001' },
@@ -80,7 +79,7 @@ export const defaultSteps = [
   'Planejamento e implantação',
   'Capacitação da equipe',
   'Auditorias internas e preparação para certificação',
-  'Suporte contínuo e melhoria contínua',
+  'Acompanhamento e melhoria contínua',
 ];
 
 export const pillars: { icon: IconName; title: string; text: string }[] = [
@@ -358,7 +357,7 @@ export const isoPages: IsoPage[] = [
       'Implantação do Sistema de Gestão de Facilities',
       'Capacitação da equipe',
       'Auditoria interna e preparação para certificação',
-      'Suporte contínuo e melhoria contínua',
+      'Acompanhamento e melhoria contínua',
     ],
     closing: {
       title: 'Vamos conversar?',

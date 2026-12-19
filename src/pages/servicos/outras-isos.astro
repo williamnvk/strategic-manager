@@ -29,13 +29,14 @@ const norms: { id: string; icon: IconName; code: string; name: string; text: str
   description="Continuidade de negócios (ISO 22301) e qualidade automotiva (IATF 16949): implantação, capacitação e preparação para certificação."
 >
   <PageHero
+    photo="qualidade"
     eyebrow="Normas e certificações"
-    title="Outras Normas e Certificações de Gestão"
+    title="Outras normas e"
+    accent="certificações de gestão"
     subtitle="Resiliência operacional e excelência na cadeia automotiva, com a mesma metodologia prática da Strategic Manager."
-    icon="award"
     breadcrumbs={[
-      { label: 'Home', href: '/' },
-      { label: 'Serviços & Normas', href: '/servicos' },
+      { label: 'Início', href: '/' },
+      { label: 'Serviços e normas', href: '/servicos' },
       { label: 'Outras Normas' },
     ]}
   />
@@ -56,7 +57,7 @@ const norms: { id: string; icon: IconName; code: string; name: string; text: str
             </h2>
             <p>{n.text}</p>
             <a href="/contato" class="btn btn--navy">
-              Fale com a Gente <Icon name="arrow-right" size={18} />
+              Fale conosco <Icon name="arrow-right" size={18} />
             </a>
           </article>
         ))

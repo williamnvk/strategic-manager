@@ -29,8 +29,13 @@ Gera um site 100% estático, pronto para publicar em qualquer hospedagem (Netlif
 ## Onde editar o conteúdo
 
 - **`src/data/site.ts`** — contatos (telefone, WhatsApp, e-mail), menu, links do rodapé, pilares,
-  cartões das normas, outros serviços, temas de treinamento e **todo o conteúdo das páginas ISO**
+  normas em destaque, outros serviços, temas de treinamento e **todo o conteúdo das páginas ISO**
   (`isoPages`). Para criar uma nova página de norma, basta adicionar um item em `isoPages`.
+- `public/logo.svg` e `public/logo-clara.svg` — marca vetorial para fundos claros e escuros. O ícone da aba fica em `public/favicon.svg`.
+- `src/components/Standards.astro` — lista interativa de normas na página inicial.
+- `src/components/HomeHero.astro` — textos, imagens e links dos destaques da página inicial.
+- `src/assets/` — imagens ilustrativas em WebP. O Astro gera versões para diferentes tamanhos de tela.
+- `src/data/photos.ts` — associação entre imagens e normas. As demais páginas selecionam a imagem pela propriedade `photo` do componente `PageHero`.
 - `src/pages/*.astro` — textos específicos de cada página.
 - `src/styles/global.css` — cores, tipografia e estilos base (variáveis CSS no `:root`).
 - `src/components/` — cabeçalho, rodapé, hero, bloco de CTA, etapas, etc.

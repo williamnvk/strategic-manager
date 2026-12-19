@@ -30,4 +30,13 @@ import { whatsappLink } from '../data/site';
   .wa-float:hover {
     transform: scale(1.07);
   }
+  @media (max-width: 1100px) {
+    .wa-float { right: 0.75rem; bottom: 0.75rem; width: 48px; height: 48px; }
+    .wa-float svg { width: 26px; }
+  }
+  @media (max-height: 810px) and (max-width: 1350px) {
+    :global(.site-header.overlay:not(.is-scrolled)) ~ .wa-float {
+      visibility: hidden;
+    }
+  }
 </style>

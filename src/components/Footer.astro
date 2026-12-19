@@ -8,9 +8,10 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container top">
     <div class="about">
-      <Logo variant="light" showTagline={false} />
+      <Logo variant="light" />
       <p class="signature">{site.signature}</p>
       <p>{site.institutional}</p>
+      <p class="location"><Icon name="map-pin" size={17} /> Curitiba, PR</p>
     </div>
 
     <div>
@@ -36,7 +37,7 @@ const year = new Date().getFullYear();
           </a>
         </li>
       </ul>
-      <a href="/contato" class="btn">Fale com a Gente</a>
+      <a href="/contato" class="btn">Fale conosco</a>
     </div>
   </div>
 
@@ -60,6 +61,13 @@ const year = new Date().getFullYear();
     gap: 3rem;
     padding-block: 4rem 3rem;
   }
+  .location {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--white);
+  }
+  .location :global(svg) { color: var(--gold-500); }
   .signature {
     margin: 1.25rem 0 0.75rem;
     font-family: var(--font-head);

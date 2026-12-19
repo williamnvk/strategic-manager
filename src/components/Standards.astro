@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import { photos, standardPhoto } from '../data/photos';
+import { normCards } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="normas" class="standards section on-dark" aria-labelledby="norms-title">
+  <div class="container explorer">
+    <div class="intro">
+      <p class="eyebrow">Normas internacionais</p>
+      <h2 id="norms-title">Sistemas de gestão <br />e <em>certificações</em></h2>
+      <p>Qual é o próximo passo para sua empresa? Explore as normas e veja como podemos ajudar na implantação.</p>
+    </div>
+    <div class="list">
+      {normCards.map((norm, index) => (
+        <details name="standards" open={index === 0}>
+          <summary>
+            <strong>{norm.code}</strong>
+            <span>{norm.name}</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="info">
+            <Image src={photos[standardPhoto(norm.code)]} alt="" widths={[480, 760, 1080]}
+              sizes="(max-width: 840px) 88vw, 45vw" />
+            <p>{norm.text}</p>
+            <a href={norm.href}>Conhecer a {norm.code} <Icon name="arrow-up-right" size={17} /></a>
+          </div>
+        </details>
+      ))}
+    </div>
+    <div class="backdrop" aria-hidden="true">
+      <Image src={photos.araucarias} alt="" widths={[480, 760, 1080]} sizes="45vw" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .standards {
+    background: var(--navy-950);
+    color: #bdc9d7;
+  }
+  .explorer {
+    --image-height: clamp(260px, 24vw, 365px);
+    position: relative;
+    display: grid;
+    grid-template-columns: 41% 1fr;
+    grid-template-rows: 1fr var(--image-height);
+    gap: 2.25rem 9%;
+  }
+  h2 { color: white; font-weight: 600; margin-bottom: 1.3rem; }
+  h2 em { color: var(--gold-500); }
+  .intro { align-self: center; }
+  .intro p:last-child { margin-bottom: 0; max-width: 45ch; }
+  .list { grid-area: 1 / 2 / 3; align-self: center; }
+  details { border-top: 1px solid rgb(255 255 255 / 18%); }
+  details:last-child { border-bottom: 1px solid rgb(255 255 255 / 18%); }
+  summary {
+    display: grid;
+    grid-template-columns: 7.3rem 1fr 1.25rem;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+    gap: 0.7rem;
+    padding: 1.2rem 0;
+    color: #edf2fa;
+    font: 550 1.07rem/1.35 var(--font-head);
+    transition: color 0.25s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  strong { font-size: 1.02rem; font-weight: 750; }
+  details[open] summary, summary:hover { color: var(--gold-500); }
+  .toggle { width: 1.1rem; display: grid; align-items: center; }
+  .toggle::before, .toggle::after {
+    content: '';
+    grid-area: 1 / 1;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.25s;
+  }
+  .toggle::after { transform: rotate(90deg); }
+  details[open] .toggle::after { transform: rotate(0); }
+  .info { padding: 0 2rem 1.3rem 8rem; font-size: 0.98rem; }
+  .info p { margin-bottom: 0.6rem; }
+  .info a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 0.93rem;
+  }
+  .info a:hover { color: var(--gold-500); }
+  .backdrop img, .info img {
+    display: block;
+    width: 100%;
+    height: var(--image-height);
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+  .explorer:has(details[open]) .backdrop { visibility: hidden; }
+  .info img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 41%;
+    animation: appear 0.5s ease both;
+  }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 1050px) {
+    .explorer { column-gap: 5%; }
+    summary { grid-template-columns: 6.5rem 1fr 1.25rem; font-size: 0.95rem; }
+    .info { padding-left: 0; }
+    strong { font-size: 0.96rem; }
+  }
+  @media (max-width: 840px) {
+    .explorer { display: block; }
+    .intro { margin-bottom: 2.5rem; }
+    .backdrop { display: none; }
+    .info { padding-right: 0; }
+    .info img {
+      position: static;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2.25;
+      margin-bottom: 1rem;
+    }
+  }
+  @media (max-width: 500px) {
+    summary { grid-template-columns: 1fr auto; gap: 0.2rem; }
+    .toggle { grid-area: 1 / 2 / 3; }
+    summary span { font-size: 0.9rem; }
+  }
+</style>

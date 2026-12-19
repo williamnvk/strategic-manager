@@ -1,4 +1,5 @@
 ---
+import { standardPhoto } from '../../data/photos';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -16,24 +17,26 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const [heading, subject] = page.title.split(' — ');
 const related = normCards.filter((n) => n.code !== page.code);
 ---
 
 <BaseLayout title={page.seoTitle} description={page.seoDescription}>
   <PageHero
+    photo={standardPhoto(page.code)}
     eyebrow={page.eyebrow}
-    title={page.title}
+    title={heading}
+    accent={subject}
     subtitle={page.subtitle}
     description={page.description}
-    icon={page.icon}
     breadcrumbs={[
-      { label: 'Home', href: '/' },
-      { label: 'Serviços & Normas', href: '/servicos' },
+      { label: 'Início', href: '/' },
+      { label: 'Serviços e normas', href: '/servicos' },
       { label: page.code },
     ]}
   >
     <div class="btn-row">
-      <a href="/contato" class="btn">Fale com a Gente <Icon name="arrow-right" size={18} /></a>
+      <a href="/contato" class="btn">Fale conosco <Icon name="arrow-right" size={18} /></a>
       <a href="#como-ajudamos" class="btn btn--ghost">Como podemos ajudar</a>
     </div>
   </PageHero>

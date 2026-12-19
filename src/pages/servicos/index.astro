@@ -1,28 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import Icon, { type IconName } from '../../components/Icon.astro';
+import { Image } from 'astro:assets';
+import { photos, type Photo } from '../../data/photos';
+import Icon from '../../components/Icon.astro';
 import NormCard from '../../components/NormCard.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import { normCards, otherServices } from '../../data/site';
 
-const categories: { icon: IconName; title: string; text: string; href: string; cta: string }[] = [
+const categories: { photo: Photo; title: string; text: string; href: string; cta: string }[] = [
   {
-    icon: 'scale',
+    photo: 'conformidade',
     title: 'Conformidade Legal e Auditorias',
     text: 'Diagnóstico de conformidade legal, auditorias de primeira e segunda parte e auditorias de conformidade.',
     href: '/servicos/conformidade-legal',
     cta: 'Diagnóstico de Conformidade Legal',
   },
   {
-    icon: 'compass',
+    photo: 'estrategia',
     title: 'Soluções Técnicas e Estratégicas',
     text: 'ESG, OEA, Planejamento Estratégico, Portaria INMETRO 200 e IEC 679.',
     href: '/servicos/outros-servicos',
     cta: 'Outros Serviços',
   },
   {
-    icon: 'graduation-cap',
+    photo: 'treinamentos',
     title: 'Treinamentos',
     text: 'Ferramentas de gestão de negócios e da qualidade (PDCA, 5S, FMEA, MASP, KPIs e mais).',
     href: '/treinamentos',
@@ -36,18 +38,20 @@ const categories: { icon: IconName; title: string; text: string; href: string; c
   description="Sistemas de gestão ISO, auditorias, diagnóstico de conformidade legal, soluções técnicas e treinamentos com foco em resultados reais."
 >
   <PageHero
+    photo="qualidade"
     eyebrow="Serviços & Normas"
-    title="Sistemas de Gestão, Auditoria e Consultoria"
+    title="Sistemas de gestão,"
+    accent="auditoria e consultoria"
     subtitle="Oferecemos soluções completas para estruturar sistemas de gestão, conduzir auditorias, garantir conformidade legal e capacitar equipes com foco em resultados reais."
-    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Serviços & Normas' }]}
+    breadcrumbs={[{ label: 'Início', href: '/' }, { label: 'Serviços e normas' }]}
   />
 
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Categoria 1</p>
+        <p class="eyebrow">Normas internacionais</p>
         <h2>Sistemas de Gestão ISO e Certificações</h2>
-        <p>ISO 9001, ISO 10002, ISO 14001, ISO 22301, ISO 37001, ISO 39001, ISO 41001, ISO 45001 e IATF 16949.</p>
+        <p>Selecione uma norma para conhecer seus requisitos, benefícios e etapas de implantação.</p>
       </div>
       <div class="grid grid--3">
         {normCards.map((n) => <NormCard {...n} />)}
@@ -65,9 +69,7 @@ const categories: { icon: IconName; title: string; text: string; href: string; c
         {
           categories.map((c) => (
             <article class="card cat">
-              <span class="icon-badge">
-                <Icon name={c.icon} />
-              </span>
+              <Image src={photos[c.photo]} alt="" widths={[420, 640, 900]} sizes="(max-width: 720px) 88vw, 420px" />
               <h3>{c.title}</h3>
               <p>{c.text}</p>
               <a href={c.href} class="link">
@@ -91,6 +93,13 @@ const categories: { icon: IconName; title: string; text: string; href: string; c
   .cat {
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+  }
+  .cat img {
+    width: calc(100% + 3.5rem);
+    max-width: none;
+    height: auto;
+    margin: -1.75rem -1.75rem 0;
   }
   .cat h3 {
     margin-top: 1.25rem;

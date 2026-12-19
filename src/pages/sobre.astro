@@ -23,10 +23,12 @@ const services: { icon: IconName; label: string }[] = [
   description="Conheça a Strategic Manager Consulting: auditoria, assessoria, consultoria e treinamento para transformar conhecimento em resultados consistentes e duradouros."
 >
   <PageHero
+    photo="hero"
     eyebrow="Sobre Nós"
-    title="Parceiro da sua empresa em todas as etapas da gestão."
+    title="Ao seu lado em cada"
+    accent="etapa da gestão."
     subtitle="A Strategic Manager Consulting atua com auditoria, assessoria, consultoria e treinamento para ajudar organizações a transformarem conhecimento em resultados consistentes e duradouros."
-    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Sobre Nós' }]}
+    breadcrumbs={[{ label: 'Início', href: '/' }, { label: 'Sobre Nós' }]}
   >
     <ul class="chips">
       {services.map((s) => <li>{s.label}</li>)}

@@ -17,10 +17,12 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
   description="Fale com a Strategic Manager Consulting pelo WhatsApp (41) 99528-3725, por e-mail ou pelo formulário. Auditoria, assessoria, consultoria e treinamento sob medida."
 >
   <PageHero
+    photo="araucarias"
     eyebrow="Contato"
-    title="Fale com a Strategic Manager Consulting"
+    title="Fale com a"
+    accent="Strategic Manager"
     subtitle="Estamos prontos para apoiar a sua empresa com auditoria, assessoria, consultoria e treinamento sob medida."
-    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contato' }]}
+    breadcrumbs={[{ label: 'Início', href: '/' }, { label: 'Contato' }]}
   />
 
   <section class="section">
@@ -44,7 +46,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
           </li>
         </ul>
         <a href={whatsappLink()} class="btn btn--whatsapp wa" target="_blank" rel="noopener">
-          <Icon name="message-circle" size={20} /> Fale com a Gente no WhatsApp
+          <Icon name="message-circle" size={20} /> Fale conosco no WhatsApp
         </a>
         <p class="signature">{site.signature}</p>
       </aside>
